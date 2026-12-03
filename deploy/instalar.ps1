@@ -134,7 +134,11 @@ if (Get-Website -Name $SiteName) {
 }
 
 Passo 'Dando leitura da pasta public ao pool do IIS'
-icacls $public /grant "IIS AppPool\${SiteName}:(OI)(CI)RX" | Out-Null
+# /T: aplica também aos arquivos que já estão lá (mídias movidas de outra pasta mantêm o ACL de origem).
+icacls $public /grant "IIS AppPool\${SiteName}:(OI)(CI)RX" /T /Q | Out-Null
+# O acesso anônimo usa a identidade do pool (que tem a leitura acima), e não o IUSR. Sem isso: 401 nos arquivos.
+Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $SiteName -Filter 'system.webServer/security/authentication/anonymousAuthentication' -Name enabled -Value $true
+Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $SiteName -Filter 'system.webServer/security/authentication/anonymousAuthentication' -Name userName -Value ''
 
 # --- 4. Dependências e subida -------------------------------------------------------------------------------------
 & (Join-Path $PSScriptRoot 'atualizar.ps1') -Servico $Servico -PortaNode $PortaNode
