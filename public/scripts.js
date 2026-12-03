@@ -14,7 +14,7 @@
   var imageViewer = document.getElementById('imageViewer');
 
   var REFRESH_INTERVAL = 30000;   // fallback da playlist se o SSE não funcionar
-  var IMAGE_DURATION = 10000;     // tempo de cada imagem
+  var IMAGE_DURATION = 15000;     // tempo de cada imagem (15 s)
   var ERROR_SKIP_DELAY = 3000;    // espera antes de pular uma mídia com erro
   var WATCHDOG_INTERVAL = 5000;   // de quanto em quanto tempo confere se o vídeo andou
   var STALL_TIMEOUT = 20000;      // vídeo parado (ou que não começou) por esse tempo = pula
